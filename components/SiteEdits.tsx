@@ -267,6 +267,8 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
   const [msg, setMsg] = useState("");
   const [draft, setDraft] = useState<IconRow | null>(null); // hàng "Theo dõi" đang sửa (null = không mở)
   const [form, setForm] = useState<AddedIcon | null>(null); // icon mới đang thêm hoặc đang sửa
+  // Sửa một icon gốc của hàng "Theo dõi": link và hình ("" = hình gốc).
+  const [base, setBase] = useState<{ key: string; url: string; icon: string } | null>(null);
   const openAdded = useRef<(id: string) => void>(() => {});
   const outlined = useRef<HTMLElement | null>(null);
   const current = useRef<Target | null>(null); // bản mới nhất, vì bộ bắt cú bấm giữ bản cũ của target
@@ -283,13 +285,14 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
     let shown = target?.social && icon !== null
       ? [...edits.filter((e) => !(e.kind === "icon" && e.from === target.social)), ...(icon ? [{ page: "*", kind: "icon" as const, from: target.social, to: icon }] : [])]
       : edits;
+    if (base) shown = [...shown.filter((e) => !(e.kind === "icon" && e.from === base.key)), ...(base.icon ? [{ page: "*", kind: "icon" as const, from: base.key, to: base.icon }] : [])];
     if (draft) shown = [...shown.filter((e) => e.kind !== "iconrow"), { page: "*", kind: "iconrow", from: "row", to: JSON.stringify(rowWithForm(draft, form)) }];
     const run = () => { frame = 0; apply(shown, path); };
     const o = new MutationObserver(() => { frame ||= requestAnimationFrame(run); });
     run();
     if (shown.length) o.observe(document.body, { childList: true, subtree: true, characterData: true });
     return () => { o.disconnect(); cancelAnimationFrame(frame); };
-  }, [edits, path, icon, target, draft, form]);
+  }, [edits, path, icon, target, draft, form, base]);
 
   function select(t: Target | null) {
     // Bỏ chọn mà chưa lưu: trả chữ về như cũ (bản đã lưu sẽ được áp lại ngay sau đó).
@@ -304,7 +307,7 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
     if (t) t.el.style.outline = "3px dashed #f97316";
     setTarget(t);
     setMsg("");
-    setEverywhere(false);
+    setEverywhere(!!t?.el.closest("header.top, footer, .social-links"));
     setText(t?.text ?? "");
     setHref(t?.link?.getAttribute("href") ?? "");
     setSrc(t?.img?.getAttribute("src") ?? "");
@@ -402,6 +405,31 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
 
   const page = () => (everywhere ? "*" : path);
 
+  // Sửa cho mọi trang thì bỏ luật riêng từng trang của cùng chỗ đó, kẻo luật riêng đè lên.
+  const dropPageRules = async (kind: "href" | "src" | "text", from: string) => {
+    for (const e of edits.filter((x) => x.kind === kind && x.from === from && x.page !== "*")) await send(e, true);
+  };
+
+  function openBase(key: string) {
+    const url = SITE.social.find((x) => x.key === key)!.url;
+    const rules = edits.filter((e) => e.kind === "href" && e.from === url);
+    setForm(null);
+    setBase({ key, url: (rules.find((e) => e.page === "*") ?? rules.find((e) => e.page === path))?.to ?? url, icon: edits.find((e) => e.kind === "icon" && e.from === key)?.to ?? "" });
+    setMsg("");
+  }
+
+  async function saveBase(b: { key: string; url: string; icon: string }) {
+    const orig = SITE.social.find((x) => x.key === b.key)!.url;
+    const url = b.url.trim();
+    const hadUrl = edits.find((e) => e.kind === "href" && e.from === orig && e.page === "*");
+    const hadIcon = edits.find((e) => e.kind === "icon" && e.from === b.key);
+    if (url !== orig) await send({ page: "*", kind: "href", from: orig, to: url });
+    else if (hadUrl) await send(hadUrl, true);
+    await dropPageRules("href", orig);
+    if (b.icon && b.icon !== hadIcon?.to) await send({ page: "*", kind: "icon", from: b.key, to: b.icon });
+    else if (!b.icon && hadIcon) await send(hadIcon, true);
+  }
+
   async function uploadIcon(file: File, use: (url: string) => void = setIcon) {
     if (file.size > 2 * 1024 * 1024) return setMsg("Ảnh lớn hơn 2MB. Hãy dùng ảnh vuông nhỏ hơn.");
     setMsg("Đang tải ảnh…");
@@ -421,6 +449,7 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
   // Bộ icon có sẵn, giấu đi: dùng để chép hình khi admin đổi icon (mọi người đều cần để thấy icon đã đổi).
   const usedIcons = new Set(edits.filter((e) => e.kind === "icon" && e.to.startsWith("builtin:")).map((e) => e.to.slice(8)));
   if (icon?.startsWith("builtin:")) usedIcons.add(icon.slice(8));
+  if (base?.icon.startsWith("builtin:")) usedIcons.add(base.icon.slice(8));
   const savedRow = parseIconRow(edits.find((e) => e.kind === "iconrow")?.to ?? "") ?? EMPTY_ROW;
   for (const it of [...savedRow.added, ...(draft?.added ?? []), ...(form ? [form] : [])]) if (it.icon.startsWith("builtin:")) usedIcons.add(it.icon.slice(8));
   const sprite = usedIcons.size > 0 && (
@@ -429,7 +458,7 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
     </svg>
   );
 
-  const openRow = (r: IconRow = savedRow) => { select(null); setDraft(structuredClone(r)); setForm(null); setMsg(""); };
+  const openRow = (r: IconRow = savedRow) => { select(null); setDraft(structuredClone(r)); setForm(null); setBase(null); setMsg(""); };
   openAdded.current = (id) => { const r = savedRow; openRow(r); const it = r.added.find((a) => a.id === id); if (it) setForm({ ...it }); };
   const rowItems = draft ? rowKeys(draft) : [];
   const moveRow = (from: number, to: number) => setDraft((d) => d && { ...d, order: moveItem(rowKeys(d), from, to) });
@@ -439,9 +468,11 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
     if (form && (!form.name.trim() || !form.url.trim() || !form.icon)) throw new Error("Icon mới cần đủ tên, đường dẫn và hình.");
     const same = JSON.stringify(r) === JSON.stringify(EMPTY_ROW);
     const had = edits.find((e) => e.kind === "iconrow");
+    if (base && !base.url.trim()) throw new Error("Đường dẫn không được để trống.");
     if (same) { if (had) await send(had, true); }
     else await send({ page: "*", kind: "iconrow", from: "row", to: JSON.stringify({ ...r, order: rowKeys(r) }) });
-    setDraft(null); setForm(null);
+    if (base) await saveBase(base);
+    setDraft(null); setForm(null); setBase(null);
   }, "Đã lưu hàng icon ✓");
 
   const save = () => run(async () => {
@@ -451,6 +482,7 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
       if (!el || value === el.getAttribute(attr)) continue;
       const from = el.dataset[`orig${attr}`] ?? el.getAttribute(attr)!;
       await send({ page: page(), kind: attr, from, to: value.trim() });
+      if (everywhere) await dropPageRules(attr, from);
     }
     if (t.media && video.trim() && video !== t.media.getAttribute("src")) {
       const from = t.media.dataset.origsrc ?? t.media.getAttribute("src")!;
@@ -556,30 +588,56 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
               <p className="muted" style={{ margin: "4px 0" }}>Giữ ⋮⋮ rồi kéo để đổi chỗ (trên điện thoại bấm ↑ ↓). Trang thay đổi ngay để anh xem thử, bấm Lưu mới giữ.</p>
               <DragList items={rowItems} keyOf={(k) => k} onMove={moveRow}>
                 {(k) => {
-                  const base = SITE.social.find((x) => x.key === k);
+                  const builtIn = SITE.social.find((x) => x.key === k);
                   const added = draft.added.find((a) => a.id === k);
-                  const shownIcon = added?.icon ?? edits.find((e) => e.kind === "icon" && e.from === k)?.to ?? `builtin:${k}`;
+                  const shownIcon = added?.icon ?? ((base?.key === k ? base.icon : edits.find((e) => e.kind === "icon" && e.from === k)?.to) || `builtin:${k}`);
                   const off = draft.hidden.includes(k);
                   return (
                     <div className="row" style={{ gap: 6, alignItems: "center", justifyContent: "space-between", opacity: off ? 0.45 : 1 }}>
                       <span className="row" style={{ gap: 6, alignItems: "center", minWidth: 0 }}>
                         <IconPreview src={shownIcon} />
-                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{added?.name ?? base?.name ?? k}{off ? " (ẩn)" : ""}</span>
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{added?.name ?? builtIn?.name ?? k}{off ? " (ẩn)" : ""}</span>
                       </span>
                       <span className="row" style={{ gap: 4 }}>
                         {added ? (
                           <>
-                            <button type="button" className="btn ghost small" onClick={() => setForm({ ...added })}>Sửa</button>
+                            <button type="button" className="btn ghost small" onClick={() => { setBase(null); setForm({ ...added }); }}>Sửa</button>
                             <button type="button" className="btn ghost small" onClick={() => { setDraft({ ...draft, added: draft.added.filter((a) => a.id !== k), order: draft.order.filter((x) => x !== k) }); if (form?.id === k) setForm(null); }}>Xoá</button>
                           </>
                         ) : (
-                          <button type="button" className="btn ghost small" onClick={() => setDraft({ ...draft, hidden: off ? draft.hidden.filter((x) => x !== k) : [...draft.hidden, k] })}>{off ? "Hiện" : "Ẩn"}</button>
+                          <>
+                            <button type="button" className="btn ghost small" onClick={() => openBase(k)}>Sửa</button>
+                            <button type="button" className="btn ghost small" onClick={() => setDraft({ ...draft, hidden: off ? draft.hidden.filter((x) => x !== k) : [...draft.hidden, k] })}>{off ? "Hiện" : "Ẩn"}</button>
+                          </>
                         )}
                       </span>
                     </div>
                   );
                 }}
               </DragList>
+              {base && (
+                <div className="card" style={{ marginTop: 8, padding: 10 }}>
+                  <strong>Sửa icon {SITE.social.find((x) => x.key === base.key)?.name}</strong>
+                  <label>Đường dẫn<input value={base.url} placeholder="https://…, mailto:… hoặc tel:…" onChange={(e) => setBase({ ...base, url: e.target.value })} style={{ width: "100%" }} /></label>
+                  Hình icon
+                  <div className="icon-pick">
+                    {Object.keys(ICONS).map((k) => {
+                      const val = k === base.key ? "" : `builtin:${k}`;
+                      return (
+                        <button key={k} type="button" title={ICON_LABELS[k] ?? k} aria-label={ICON_LABELS[k] ?? k}
+                          aria-pressed={base.icon === val} onClick={() => setBase({ ...base, icon: val })}>
+                          <svg viewBox="0 0 24 24" width={30} height={30} className={`ic ic-${k}`}>{ICONS[k]}</svg>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <label className="btn ghost small" style={{ cursor: "pointer" }}>
+                    Tải ảnh lên…
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => e.target.files?.[0] && uploadIcon(e.target.files[0], (url) => setBase((b) => b && { ...b, icon: url }))} />
+                  </label>
+                  <p className="muted" style={{ margin: "6px 0 0" }}>Bấm "Lưu hàng icon" bên dưới để giữ.</p>
+                </div>
+              )}
               {form ? (
                 <div className="card" style={{ marginTop: 8, padding: 10 }}>
                   <strong>{draft.added.some((a) => a.id === form.id) ? "Sửa icon" : "Icon mới"}</strong>
@@ -610,12 +668,12 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
                 </div>
               ) : (
                 <button type="button" className="btn ghost small" style={{ marginTop: 8 }}
-                  onClick={() => setForm({ id: `n-${Date.now().toString(36)}`, name: "", url: "", icon: "" })}>＋ Thêm icon mới</button>
+                  onClick={() => { setBase(null); setForm({ id: `n-${Date.now().toString(36)}`, name: "", url: "", icon: "" }); }}>＋ Thêm icon mới</button>
               )}
               <div className="row" style={{ gap: 6, flexWrap: "wrap", marginTop: 8 }}>
                 <button type="button" className="btn small" onClick={saveRow}>Lưu hàng icon</button>
-                <button type="button" className="btn ghost small" onClick={() => { setDraft(null); setForm(null); setMsg(""); }}>Huỷ</button>
-                {edits.some((e) => e.kind === "iconrow") && <button type="button" className="btn ghost small" onClick={() => { setDraft(structuredClone(EMPTY_ROW)); setForm(null); }}>Về như ban đầu</button>}
+                <button type="button" className="btn ghost small" onClick={() => { setDraft(null); setForm(null); setBase(null); setMsg(""); }}>Huỷ</button>
+                {edits.some((e) => e.kind === "iconrow") && <button type="button" className="btn ghost small" onClick={() => { setDraft(structuredClone(EMPTY_ROW)); setForm(null); setBase(null); }}>Về như ban đầu</button>}
               </div>
             </div>
           )}
@@ -635,7 +693,7 @@ export default function SiteEdits({ admin }: { admin: boolean }) {
           )}
         </div>
       )}
-      {on && <button type="button" className="btn small" onClick={() => { select(null); setScope(null); }}>✕ Xong, thôi sửa</button>}
+      {on && <button type="button" className="btn small" onClick={() => { select(null); setBase(null); setDraft(null); setForm(null); setScope(null); }}>✕ Xong, thôi sửa</button>}
     </div>
   );
 }
