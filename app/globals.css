@@ -1468,3 +1468,17 @@ footer .social-links { margin-left: 6px; }
   .vg-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media print { .app-tabs { display: none !important; } }
+
+/* Nút "Cách dùng" ở trang chủ: nền mờ, khoanh sáng một phần, hộp lời giải thích có mũi tên (components/Tour.tsx). */
+.tour { position: fixed; inset: 0; z-index: 2000; }
+.tour-hole { position: fixed; border: 2px solid var(--brand); border-radius: 12px; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .6); pointer-events: none; }
+.tour-tip { position: fixed; width: min(320px, calc(100vw - 16px)); background: var(--card); color: var(--text); border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); outline: none; }
+.tour-tip::before { content: ""; position: absolute; left: var(--ax); width: 14px; height: 14px; margin-left: -7px; background: var(--card); transform: rotate(45deg); display: none; }
+.tour-tip[data-arrow="up"]::before { display: block; top: -7px; }
+.tour-tip[data-arrow="down"]::before { display: block; bottom: -7px; }
+.tour-tip p { margin: 6px 0 12px; }
+.tour-foot { display: flex; align-items: center; gap: 8px; }
+.tour-foot small { color: var(--muted); margin-right: auto; }
+.tour-skip { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.area-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.area-head-row h2 { margin: 0; }

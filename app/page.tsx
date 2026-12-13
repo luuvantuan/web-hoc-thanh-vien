@@ -16,6 +16,7 @@ import { freeModeNow } from "@/lib/free-mode";
 import TierBadge from "@/components/TierBadge";
 import { OWNER } from "@/lib/owner";
 import AppHome from "@/components/AppHome";
+import Tour from "@/components/Tour";
 
 // Mỗi thẻ mảng chỉ liệt kê vài khoá để 4 thẻ cao gần bằng nhau.
 const MAX_LIST = 6;
@@ -88,7 +89,10 @@ export default async function Home() {
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <h2 id="chon-mang" style={{ marginTop: 24 }}>Bạn muốn học gì?</h2>
+      <div className="area-head-row">
+        <h2 id="chon-mang">Bạn muốn học gì?</h2>
+        <Tour auto={!user} />
+      </div>
       <div className="area-grid">
         {orderedAreas(cfg).map((a) => {
           const list = courses.filter((c) => courseArea(c.slug, cfg) === a.key).sort(byCourseOrder(cfg));
