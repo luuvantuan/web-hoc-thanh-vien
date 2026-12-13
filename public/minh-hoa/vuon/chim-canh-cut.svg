@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><title>Chim cánh cụt</title><circle cx="60" cy="60" r="58" fill="#E4F0FB"/><g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="45" cy="104" rx="10" ry="5" fill="#F5A623"/><ellipse cx="75" cy="104" rx="10" ry="5" fill="#F5A623"/>
+<path d="M28 66 q-14 14 -6 26 q10 -4 12 -18z" fill="#2F3B4C"/><path d="M92 66 q14 14 6 26 q-10 -4 -12 -18z" fill="#2F3B4C"/>
+<path d="M60 16 C34 16 26 40 26 64 C26 90 40 104 60 104 C80 104 94 90 94 64 C94 40 86 16 60 16 Z" fill="#2F3B4C"/>
+<path d="M60 40 C50 30 36 36 38 54 C38 66 36 76 40 86 C46 98 74 98 80 86 C84 76 82 66 82 54 C84 36 70 30 60 40 Z" fill="#FFFFFF"/>
+<circle cx="50" cy="52" r="4" fill="#2d2a26" stroke="none"/><circle cx="51.2" cy="50.8" r="1.2" fill="#fff" stroke="none"/>
+<circle cx="70" cy="52" r="4" fill="#2d2a26" stroke="none"/><circle cx="71.2" cy="50.8" r="1.2" fill="#fff" stroke="none"/>
+<path d="M53 60 h14 l-7 8 z" fill="#F5A623"/>
+<ellipse cx="43" cy="64" rx="4.5" ry="2.6" fill="#F7A1A1" stroke="none" opacity=".8"/><ellipse cx="77" cy="64" rx="4.5" ry="2.6" fill="#F7A1A1" stroke="none" opacity=".8"/></g></svg>

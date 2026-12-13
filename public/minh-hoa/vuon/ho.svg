@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><title>Hổ</title>
+<defs><clipPath id="mat-ho"><ellipse cx="60" cy="64" rx="38" ry="33"/></clipPath></defs>
+<circle cx="60" cy="60" r="58" fill="#FFE9D2"/><g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="30" cy="36" r="12" fill="#F59A3C"/><circle cx="30" cy="36" r="6" fill="#FFF6EC" stroke="none"/>
+<circle cx="90" cy="36" r="12" fill="#F59A3C"/><circle cx="90" cy="36" r="6" fill="#FFF6EC" stroke="none"/>
+<ellipse cx="60" cy="64" rx="38" ry="33" fill="#F59A3C"/></g>
+<g clip-path="url(#mat-ho)">
+<path d="M38 82 C44 66 54 66 60 72 C66 66 76 66 82 82 C78 98 42 98 38 82 Z" fill="#FFF6EC"/>
+<g fill="#2d2a26"><path d="M54 32 l3 12 l3 -12z"/><path d="M48 34 l2 8 l3 -9z" opacity=".9"/><path d="M66 34 l-2 8 l-3 -9z" opacity=".9"/>
+<path d="M22 60 l14 3 l-14 4z"/><path d="M24 72 l12 1 l-11 5z"/><path d="M98 60 l-14 3 l14 4z"/><path d="M96 72 l-12 1 l11 5z"/></g>
+</g>
+<g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="60" cy="64" rx="38" ry="33" fill="none"/>
+<circle cx="46" cy="60" r="4" fill="#E2B33C" stroke-width="1.5"/><circle cx="46" cy="60" r="2" fill="#2d2a26" stroke="none"/><circle cx="47" cy="59" r=".9" fill="#fff" stroke="none"/>
+<circle cx="74" cy="60" r="4" fill="#E2B33C" stroke-width="1.5"/><circle cx="74" cy="60" r="2" fill="#2d2a26" stroke="none"/><circle cx="75" cy="59" r=".9" fill="#fff" stroke="none"/>
+<path d="M55 72 h10 l-5 5 z" fill="#E77B8C"/><path d="M60 77 q-4 6 -9 3 M60 77 q4 6 9 3" fill="none"/>
+<path d="M18 74 l16 1 M18 82 l16 -2 M102 74 l-16 1 M102 82 l-16 -2" fill="none" stroke-width="2"/></g></svg>

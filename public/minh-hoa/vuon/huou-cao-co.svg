@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><title>Hươu cao cổ</title>
+<defs><clipPath id="dau"><ellipse cx="60" cy="62" rx="27" ry="36"/></clipPath></defs>
+<circle cx="60" cy="60" r="58" fill="#FFF4D6"/><g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M48 30 L45 12 M72 30 L75 12" fill="none" stroke="#C9822B" stroke-width="4"/>
+<circle cx="45" cy="11" r="5" fill="#C9822B"/><circle cx="75" cy="11" r="5" fill="#C9822B"/>
+<path d="M36 40 q-20 -6 -20 4 q8 10 24 4z" fill="#F4C542"/><path d="M84 40 q20 -6 20 4 q-8 10 -24 4z" fill="#F4C542"/>
+<ellipse cx="60" cy="62" rx="27" ry="36" fill="#F4C542"/></g>
+<g clip-path="url(#dau)" fill="#C9822B">
+<path d="M38 34 q8 -4 12 4 q-2 8 -10 6 q-6 -2 -2 -10z"/><path d="M70 30 q10 0 10 8 q-6 6 -12 2 q-4 -6 2 -10z"/>
+<path d="M33 58 q6 -2 8 4 q-2 6 -8 4z"/><path d="M80 54 q6 0 6 6 q-4 4 -9 1 q-1 -5 3 -7z"/>
+</g>
+<g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="60" cy="62" rx="27" ry="36" fill="none"/>
+<ellipse cx="60" cy="84" rx="20" ry="14" fill="#F7DDA0"/>
+<circle cx="49" cy="56" r="3.6" fill="#2d2a26" stroke="none"/><circle cx="50.1" cy="54.9" r="1" fill="#fff" stroke="none"/>
+<circle cx="71" cy="56" r="3.6" fill="#2d2a26" stroke="none"/><circle cx="72.1" cy="54.9" r="1" fill="#fff" stroke="none"/>
+<ellipse cx="53" cy="80" rx="2" ry="3" fill="#8A5A2B" stroke="none"/><ellipse cx="67" cy="80" rx="2" ry="3" fill="#8A5A2B" stroke="none"/>
+<path d="M53 90 q7 5 14 0" fill="none"/>
+<ellipse cx="41" cy="70" rx="4.5" ry="2.6" fill="#F7A1A1" stroke="none" opacity=".7"/><ellipse cx="79" cy="70" rx="4.5" ry="2.6" fill="#F7A1A1" stroke="none" opacity=".7"/></g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><title>Gấu trúc</title><circle cx="60" cy="60" r="58" fill="#E3F1DC"/>
+<g stroke="#4E8A3A" stroke-width="3" stroke-linecap="round" fill="none"><path d="M100 104 L108 60"/><path d="M104 82 q-8 -6 -14 -4"/></g>
+<path d="M104 82 q-8 -6 -14 -4 q7 6 14 4z M106 70 q8 -7 12 -3 q-6 6 -12 3z" fill="#7BC067" stroke="none"/>
+<g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="30" cy="32" r="13" fill="#2d2a26"/>
+<circle cx="90" cy="32" r="13" fill="#2d2a26"/>
+<circle cx="60" cy="62" r="38" fill="#FFFFFF"/>
+<ellipse cx="44" cy="58" rx="8" ry="11" transform="rotate(35 44 58)" fill="#2d2a26"/>
+<ellipse cx="76" cy="58" rx="8" ry="11" transform="rotate(-35 76 58)" fill="#2d2a26"/>
+<circle cx="45" cy="57" r="3.4" fill="#fff" stroke="none"/><circle cx="45.8" cy="57.6" r="1.8" fill="#2d2a26" stroke="none"/>
+<circle cx="75" cy="57" r="3.4" fill="#fff" stroke="none"/><circle cx="74.2" cy="57.6" r="1.8" fill="#2d2a26" stroke="none"/>
+<ellipse cx="60" cy="73" rx="6" ry="4.2" fill="#2d2a26"/>
+<path d="M60 77 v4 M60 81 q-5 5 -9 2 M60 81 q5 5 9 2" fill="none"/>
+<ellipse cx="36" cy="74" rx="5" ry="3" fill="#F7A1A1" stroke="none" opacity=".6"/><ellipse cx="84" cy="74" rx="5" ry="3" fill="#F7A1A1" stroke="none" opacity=".6"/></g></svg>

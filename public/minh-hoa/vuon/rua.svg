@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><title>Rùa</title><circle cx="60" cy="60" r="58" fill="#DFF3EC"/><g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="34" cy="88" rx="9" ry="7" fill="#9BD27E"/><ellipse cx="78" cy="90" rx="9" ry="7" fill="#9BD27E"/>
+<path d="M18 78 q-8 2 -10 -4" fill="none"/>
+<path d="M16 80 Q20 38 56 36 Q90 36 94 80 Z" fill="#4E9A5B"/>
+<path d="M40 50 L56 44 L72 50 L70 66 L56 72 L42 66 Z" fill="#7CC26F"/>
+<path d="M40 50 L28 58 M72 50 L84 58 M42 66 L32 78 M70 66 L80 78 M56 72 L56 80 M56 44 L56 37" fill="none"/>
+<path d="M14 80 H96" fill="none"/>
+<circle cx="98" cy="64" r="15" fill="#9BD27E"/>
+<circle cx="102" cy="60" r="3.6" fill="#2d2a26" stroke="none"/><circle cx="103.2" cy="58.8" r="1.1" fill="#fff" stroke="none"/>
+<path d="M98 70 q5 4 10 0" fill="none"/>
+<ellipse cx="92" cy="68" rx="3.5" ry="2.2" fill="#F7A1A1" stroke="none" opacity=".7"/></g></svg>

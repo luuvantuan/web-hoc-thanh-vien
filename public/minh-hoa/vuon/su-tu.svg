@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><title>Sư tử</title><circle cx="60" cy="60" r="58" fill="#FFF1D6"/><g stroke="#2d2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 12 L70 20 L82 16 L86 28 L98 30 L96 42 L106 50 L98 60 L106 70 L96 78 L98 90 L86 92 L82 104 L70 100 L60 108 L50 100 L38 104 L34 92 L22 90 L24 78 L14 70 L22 60 L14 50 L24 42 L22 30 L34 28 L38 16 L50 20 Z" fill="#C8752E"/>
+<circle cx="40" cy="38" r="8" fill="#F2B45A"/><circle cx="80" cy="38" r="8" fill="#F2B45A"/>
+<circle cx="40" cy="38" r="3.5" fill="#E89A8C" stroke="none"/><circle cx="80" cy="38" r="3.5" fill="#E89A8C" stroke="none"/>
+<circle cx="60" cy="60" r="30" fill="#F2B45A"/>
+<ellipse cx="60" cy="74" rx="15" ry="11" fill="#FBE3B8"/>
+<circle cx="48" cy="56" r="3.8" fill="#2d2a26" stroke="none"/><circle cx="49.2" cy="54.8" r="1.1" fill="#fff" stroke="none"/>
+<circle cx="72" cy="56" r="3.8" fill="#2d2a26" stroke="none"/><circle cx="73.2" cy="54.8" r="1.1" fill="#fff" stroke="none"/>
+<path d="M54 66 h12 l-6 6 z" fill="#8A4B2A"/><path d="M60 72 v4 M60 76 q-5 5 -9 2 M60 76 q5 5 9 2" fill="none"/>
+<ellipse cx="40" cy="68" rx="4.5" ry="2.6" fill="#F7A1A1" stroke="none" opacity=".8"/><ellipse cx="80" cy="68" rx="4.5" ry="2.6" fill="#F7A1A1" stroke="none" opacity=".8"/></g></svg>

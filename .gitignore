@@ -1,0 +1,18 @@
+node_modules
+.next
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+supabase/.temp
+
+.vercel
+.env*
+!.env.example
+
+# video toolkit
+/video/node_modules
+/video/work-*
+/video/*.mp4
+/video/*.srt
+/video/*.png
